@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oltin Pomidor Market 🍅</title>
+    <link rel="stylesheet" href="stayle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-top">
+            <div class="logo" onclick="location.reload()">
+                🍅 Oltin<span class="logo-highlight">Market</span>
+            </div>
+            
+            <button class="catalog-btn">
+                <i class="fa-solid fa-bars"></i> <span class="desktop-only">Katalog</span>
+            </button>
+
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Mahsulotlarni qidirish..." onkeyup="searchProduct()">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="user-actions desktop-only-actions">
+                <div class="action-item">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Kirish</span>
+                </div>
+                <div class="action-item">
+                    <i class="fa-regular fa-heart"></i>
+                    <span>Saralangan</span>
+                </div>
+                <div class="action-item cart-btn" onclick="toggleCart()">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count">0</span>
+                    <span>Savat</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div class="banner">
+            <div class="banner-text">
+                <h1>Haqiqiy Qishloq Pomidorlari</h1>
+                <p>Katta hajmda oluvchilar uchun <span style="color:#FFC300; font-weight:bold">PREMIUM BONUSLAR</span> bor!</p>
+                <button class="banner-btn">Batafsil</button>
+            </div>
+            <div class="banner-img">🍅</div>
+        </div>
+
+        <h2 class="section-title">Kategoriyalar</h2>
+        <div class="categories">
+            <div class="cat-item active" onclick="filterCategory('all')">Barchasi</div>
+            <div class="cat-item" onclick="filterCategory('fresh')">Yangi uzilgan</div>
+            <div class="cat-item" onclick="filterCategory('canned')">Tuzlamalar</div>
+            <div class="cat-item" onclick="filterCategory('seeds')">Urug'lar</div>
+            <div class="cat-item" onclick="filterCategory('sauce')">Souslar</div>
+        </div>
+
+        <h2 class="section-title">Barcha 32+ Mahsulotlarimiz</h2>
+        <div class="products-grid" id="product-list">
+            
+            <div class="card" data-category="fresh">
+                <div class="card-badge">Xit</div>
+                <div class="card-img">🍅</div>
+                <div class="card-body">
+                    <h3 class="product-title">Qizil Gigant (Standard)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.9 (256)</div>
+                    <div class="price-box">
+                        <div class="old-price">20,000</div>
+                        <div class="new-price">15,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Qizil Gigant Standard', 15000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="fresh">
+                <div class="card-badge" style="background:#FFC300; color:#A3001A;">Premium</div>
+                <div class="card-img">🍅</div>
+                <div class="card-body">
+                    <h3 class="product-title">Qizil Gigant (Premium)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 5.0 (50)</div>
+                    <div class="price-box">
+                        <div class="new-price">32,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Qizil Gigant Premium', 32000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="fresh">
+                <div class="card-img">🍒</div>
+                <div class="card-body">
+                    <h3 class="product-title">Shirin Cherri (Qizil)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 5.0 (120)</div>
+                    <div class="price-box">
+                        <div class="new-price">25,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Shirin Cherri Qizil', 25000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="fresh">
+                <div class="card-badge" style="background:#ff9f43">Yangi</div>
+                <div class="card-img">🟡</div>
+                <div class="card-body">
+                    <h3 class="product-title">Uzum Cherri (Sariq)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.8 (98)</div>
+                    <div class="price-box">
+                        <div class="new-price">18,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Uzum Cherri Sariq', 18000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="fresh">
+                <div class="card-badge" style="background:#e84393">Shirin</div>
+                <div class="card-img">🍅</div>
+                <div class="card-body">
+                    <h3 class="product-title">Pushti "Yusupov"</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 5.0 (300)</div>
+                    <div class="price-box">
+                        <div class="new-price">35,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Pushti Yusupov', 35000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="fresh">
+                <div class="card-img">⚫</div>
+                <div class="card-body">
+                    <h3 class="product-title">Qora Shahzoda (Ekzotik)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.7 (45)</div>
+                    <div class="price-box">
+                        <div class="new-price">28,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Qora Shahzoda', 28000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="fresh">
+                <div class="card-badge" style="background:grey">Arzon</div>
+                <div class="card-img">🍅</div>
+                <div class="card-body">
+                    <h3 class="product-title">Dala Pomidori (Sousbop)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.5 (500)</div>
+                    <div class="price-box">
+                        <div class="old-price">10,000</div>
+                        <div class="new-price">6,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Dala Pomidori', 6000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="fresh">
+                <div class="card-img">🍅</div>
+                <div class="card-body">
+                    <h3 class="product-title">Shirali Biftek (Katta)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.9 (70)</div>
+                    <div class="price-box">
+                        <div class="new-price">29,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Shirali Biftek', 29000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="fresh">
+                <div class="card-badge" style="background:#55efc4">Mavsumiy</div>
+                <div class="card-img">🍅</div>
+                <div class="card-body">
+                    <h3 class="product-title">Ertapishar Nav (Tez pishar)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.6 (150)</div>
+                    <div class="price-box">
+                        <div class="new-price">20,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Ertapishar Nav', 20000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="fresh">
+                <div class="card-img">🟢</div>
+                <div class="card-body">
+                    <h3 class="product-title">Yashil Pomidor (Pishmagan)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.0 (20)</div>
+                    <div class="price-box">
+                        <div class="new-price">8,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Yashil Pomidor', 8000)">Savatga</button>
+                </div>
+            </div>
+
+            <div class="card" data-category="canned">
+                <div class="card-img">🥫</div>
+                <div class="card-body">
+                    <h3 class="product-title">Uy Tuzlamasi (3L Katta)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.8 (50)</div>
+                    <div class="price-box">
+                        <div class="new-price">30,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Uy Tuzlamasi 3L', 30000)">Savatga</button>
+                </div>
+            </div>
+             <div class="card" data-category="canned">
+                <div class="card-badge" style="background:grey">Ekonom</div>
+                <div class="card-img">🥫</div>
+                <div class="card-body">
+                    <h3 class="product-title">Tuzlama (1L Kichik)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.6 (100)</div>
+                    <div class="price-box">
+                        <div class="new-price">14,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Tuzlama 1L', 14000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="canned">
+                <div class="card-img">🫙</div>
+                <div class="card-body">
+                    <h3 class="product-title">Marinadlangan Cherri</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.9 (20)</div>
+                    <div class="price-box">
+                        <div class="new-price">22,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Marinadlangan Cherri', 22000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="canned">
+                <div class="card-img">🌶️</div>
+                <div class="card-body">
+                    <h3 class="product-title">Achchiq Tuzlama (Qalampir bilan)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.7 (35)</div>
+                    <div class="price-box">
+                        <div class="new-price">20,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Achchiq Tuzlama', 20000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="canned">
+                <div class="card-img">🥒</div>
+                <div class="card-body">
+                    <h3 class="product-title">Yashil Pomidor Tuzlamasi</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.6 (15)</div>
+                    <div class="price-box">
+                        <div class="new-price">18,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Yashil Tuzlama', 18000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="canned">
+                <div class="card-img">🥗</div>
+                <div class="card-body">
+                    <h3 class="product-title">Assorti (Bodring+Pomidor)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 5.0 (40)</div>
+                    <div class="price-box">
+                        <div class="new-price">35,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Assorti Banka', 35000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="canned">
+                <div class="card-badge" style="background:#ff7675">Oila uchun</div>
+                <div class="card-img">🥫</div>
+                <div class="card-body">
+                    <h3 class="product-title">Tuzlama Gigant (5L)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.9 (10)</div>
+                    <div class="price-box">
+                        <div class="new-price">65,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Tuzlama Gigant 5L', 65000)">Savatga</button>
+                </div>
+            </div>
+
+            <div class="card" data-category="sauce">
+                <div class="card-img">🥣</div>
+                <div class="card-body">
+                    <h3 class="product-title">Achchiq Pomidor Susi</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.9 (10)</div>
+                    <div class="price-box">
+                        <div class="new-price">12,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Achchiq Sous', 12000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="sauce">
+                <div class="card-badge" style="background:#FFC300; color:#A3001A;">Tabiiy</div>
+                <div class="card-img">🧴</div>
+                <div class="card-body">
+                    <h3 class="product-title">Uy Ketchupi (Konservantsiz)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.8 (85)</div>
+                    <div class="price-box">
+                        <div class="new-price">18,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Uy Ketchupi', 18000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="sauce">
+                <div class="card-img">🍝</div>
+                <div class="card-body">
+                    <h3 class="product-title">Quyuq Tomat Pastasi (500g)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 5.0 (200)</div>
+                    <div class="price-box">
+                        <div class="new-price">15,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Tomat Pastasi 500g', 15000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="sauce">
+                <div class="card-img">🍝</div>
+                <div class="card-body">
+                    <h3 class="product-title">Tomat Pastasi (1kg)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.9 (50)</div>
+                    <div class="price-box">
+                        <div class="new-price">30,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Tomat Pastasi 1kg', 30000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="sauce">
+                <div class="card-badge" style="background:red">Otash</div>
+                <div class="card-img">🌶️</div>
+                <div class="card-body">
+                    <h3 class="product-title">Uy Adjikasi (Juda achchiq)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.9 (60)</div>
+                    <div class="price-box">
+                        <div class="new-price">20,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Adjika', 20000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="sauce">
+                <div class="card-img">🍕</div>
+                <div class="card-body">
+                    <h3 class="product-title">Pitsa Sousi (Tayyor)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.5 (30)</div>
+                    <div class="price-box">
+                        <div class="new-price">10,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Pitsa Sousi', 10000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="sauce">
+                <div class="card-img">🍝</div>
+                <div class="card-body">
+                    <h3 class="product-title">Spagetti Sousi (Ragu)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.7 (15)</div>
+                    <div class="price-box">
+                        <div class="new-price">25,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Spagetti Sousi', 25000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="sauce">
+                <div class="card-img">🧴</div>
+                <div class="card-body">
+                    <h3 class="product-title">Organik Ketchup</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 5.0 (40)</div>
+                    <div class="price-box">
+                        <div class="new-price">22,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Organik Ketchup', 22000)">Savatga</button>
+                </div>
+            </div>
+
+            <div class="card" data-category="seeds">
+                <div class="card-img">🌱</div>
+                <div class="card-body">
+                    <h3 class="product-title">Gollandiya Urug'i (10 dona)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 5.0 (300)</div>
+                    <div class="price-box">
+                        <div class="new-price">8,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Gollandiya Urug\'i', 8000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="seeds">
+                <div class="card-badge" style="background:#FFC300; color:#A3001A;">F1 Gibrid</div>
+                <div class="card-img">🌿</div>
+                <div class="card-body">
+                    <h3 class="product-title">F1 Gibrid Urug'i (Hosildor)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.9 (50)</div>
+                    <div class="price-box">
+                        <div class="new-price">15,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('F1 Urug\'i', 15000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="seeds">
+                <div class="card-img">🌿</div>
+                <div class="card-body">
+                    <h3 class="product-title">Rossiya Urug'i (Sovuqqa chidamli)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.6 (25)</div>
+                    <div class="price-box">
+                        <div class="new-price">7,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Rossiya Urug\'i', 7000)">Savatga</button>
+                </div>
+            </div>
+            <div class="card" data-category="seeds">
+                <div class="card-img">🌱</div>
+                <div class="card-body">
+                    <h3 class="product-title">Ertapishar "Chillaki" Urug'i</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.5 (40)</div>
+                    <div class="price-box">
+                        <div class="new-price">5,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Chillaki Urug\'i', 5000)">Savatga</button>
+                </div>
+            </div>
+             <div class="card" data-category="seeds">
+                <div class="card-img">🌱</div>
+                <div class="card-body">
+                    <h3 class="product-title">Qishloq Urug'i (Arzon)</h3>
+                    <div class="rating"><i class="fa-solid fa-star"></i> 4.0 (100)</div>
+                    <div class="price-box">
+                        <div class="new-price">3,000 so'm</div>
+                    </div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Qishloq Urug\'i', 3000)">Savatga</button>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <h3>Biz haqimizda</h3>
+                <p>Oltin Pomidor - O'zbekistondagi eng yirik va ishonchli pomidor marketpleysi.</p>
+            </div>
+            <div>
+                <h3>Ijtimoiy tarmoqlar</h3>
+                <div class="socials">
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-telegram"></i>
+                    <i class="fa-brands fa-facebook"></i>
+                </div>
+            </div>
+        </div>
+        <p style="text-align:center; padding: 20px; border-top: 1px solid #444;">&copy; 2024 UzPomidor Market.</p>
+    </footer>
+
+    <div id="cart-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h3>Savatcha <span id="sidebar-count">0</span></h3>
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="sidebar-body" id="cart-items">
+            <div class="empty-cart">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <p>Savatchangiz bo'sh</p>
+            </div>
+        </div>
+        <div class="sidebar-footer">
+            <div class="total-row">
+                <span>Jami:</span>
+                <span id="total-price">0 so'm</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Rasmiylashtirish</button>
+        </div>
+    </div>
+    <div id="overlay" onclick="toggleCart()"></div>
+
+    <div id="toast"><i class="fa-solid fa-check"></i> Savatga qo'shildi!</div>
+
+    <nav class="mobile-nav">
+        <div class="nav-item active"><i class="fa-solid fa-house"></i><span>Bosh Sahifa</span></div>
+        <div class="nav-item"><i class="fa-solid fa-layer-group"></i><span>Katalog</span></div>
+        <div class="nav-item"><i class="fa-regular fa-heart"></i><span>Saralangan</span></div>
+        <div class="nav-item cart-btn" onclick="toggleCart()">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="mobile-cart-count" class="cart-badge">0</span>
+            <span>Savat</span>
+        </div>
+        <div class="nav-item"><i class="fa-regular fa-user"></i><span>Profil</span></div>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
